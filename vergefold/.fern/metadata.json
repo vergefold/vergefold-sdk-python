@@ -1,0 +1,13 @@
+{
+  "cliVersion": "5.146.2",
+  "generatorName": "fernapi/fern-python-sdk",
+  "generatorVersion": "5.43.3",
+  "generatorConfig": {
+    "client": {
+      "class_name": "Vergefold"
+    },
+    "lazy_imports": false
+  },
+  "invokedBy": "ci",
+  "ciProvider": "github"
+}

@@ -1,0 +1,40 @@
+# The package `pip install vergefold` installs: the generated client
+# (`vergefold`) and the hand-written sign-in loader (`vergefold_login`).
+# Its source of truth is the monorepo; this repository is a mirror.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vergefold"
+# The version the next publish releases. PyPI takes a version once: bump this
+# to publish, and the release uploads it once prod's management plane runs it.
+version = "0.2.0"
+description = "Python SDK for the Vergefold API"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "httpx>=0.21.2",
+  "pydantic>=1.9.2",
+  "pydantic-core>=2.18.2",
+  "typing_extensions>=4.0.0",
+]
+
+[project.optional-dependencies]
+aiohttp = ["aiohttp>=3.10.0,<4", "httpx-aiohttp>=0.1.8"]
+
+[project.urls]
+Documentation = "https://vergefold.com/docs/platform/python-sdk"
+Repository = "https://github.com/vergefold/vergefold-sdk-python"
+
+[tool.setuptools]
+py-modules = ["vergefold_login"]
+
+[tool.setuptools.packages.find]
+include = ["vergefold", "vergefold.*"]
+exclude = ["vergefold.tests", "vergefold.tests.*"]
+
+[tool.setuptools.package-data]
+vergefold = ["py.typed"]
